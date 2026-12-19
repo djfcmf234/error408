@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1769b0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="ERROR 408：一部从 Windows 经典报错窗口生长出来的故障影像。网页版支持章节跳转、画质切换与全屏放映。">
+  <meta property="og:title" content="ERROR 408 // 故障放映室">
+  <meta property="og:description" content="一个报错，复制成一场灾难。">
+  <meta property="og:type" content="website">
+  <title>ERROR 408 // 故障放映室</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/poster.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="currentColor"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="currentColor"/></symbol>
+    <symbol id="icon-volume-2" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="icon-volume-1" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></symbol>
+    <symbol id="icon-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></symbol>
+    <symbol id="icon-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="icon-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="icon-pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h7"/><path d="M15 18h5"/><circle cx="13" cy="18" r="2"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="icon-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16"/><path d="M17 4v16"/><path d="M3 9h4"/><path d="M3 15h4"/><path d="M17 9h4"/><path d="M17 15h4"/></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8 3 2-3 2Z" fill="currentColor"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M10.3 3.6 2.2 17.7A2 2 0 0 0 3.9 20h16.2a2 2 0 0 0 1.7-2.3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m9 10 3-2 3 2v4l-3 2-3-2Z"/></symbol>
+  </svg>
+
+  <div class="app-window">
+    <header class="titlebar">
+      <div class="titlebar__identity">
+        <span class="titlebar__icon"><svg class="icon"><use href="#icon-monitor"/></svg></span>
+        <span class="titlebar__title">ERROR 408 — 故障放映室</span>
+        <span class="titlebar__meta">error408.sb3 / web edition</span>
+      </div>
+      <div class="titlebar__actions">
+        <button class="window-btn" id="titleRestart" type="button" aria-label="从头播放" title="从头播放 (R)">
+          <svg class="icon"><use href="#icon-rotate"/></svg>
+        </button>
+        <button class="window-btn" id="titleFullscreen" type="button" aria-label="进入全屏" title="全屏 (F)">
+          <svg class="icon"><use href="#icon-maximize"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-header">
+      <div class="brand">
+        <span class="brand__code">408</span>
+        <div class="brand__copy">
+          <h1>ERROR 408</h1>
+          <p>故障影像档案 <span aria-hidden="true">/</span> 来自 <code>error408.sb3</code></p>
+        </div>
+      </div>
+      <div class="system-pills" aria-label="影片信息">
+        <span class="pill"><span class="pill__dot pill__dot--red"></span>FAULT ACTIVE</span>
+        <span class="pill">1920 × 1080</span>
+        <span class="pill">01:52</span>
+        <span class="pill pill--accent">HTML5</span>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <section class="player-column" aria-label="影片播放器">
+        <div class="stage" id="stage" data-state="ready" tabindex="0" aria-label="ERROR 408 视频播放器">
+          <video id="video" class="stage__video" playsinline preload="metadata" poster="assets/poster.webp" aria-label="ERROR 408 影片"></video>
+
+          <div class="stage__status" id="statusPill" role="status" aria-live="polite">
+            <svg class="icon icon--spin"><use href="#icon-loader"/></svg>
+            <span id="statusText">正在载入故障现场</span>
+          </div>
+
+          <div class="start-layer" id="startLayer">
+            <img class="start-layer__poster" src="assets/poster.webp" alt="">
+            <div class="start-layer__shade"></div>
+            <div class="start-layer__noise" aria-hidden="true"></div>
+            <div class="start-layer__content">
+              <div class="start-layer__kicker"><span></span>FAULT ARCHIVE · NO. 0408</div>
+              <div class="start-layer__title" aria-hidden="true">ERROR <b>408</b></div>
+              <p class="start-layer__tagline">一个报错，复制成一场灾难。</p>
+              <button class="start-button" id="startButton" type="button">
+                <span class="start-button__icon"><svg class="icon"><use href="#icon-play"/></svg></span>
+                <span class="start-button__label"><b>开始放映</b><small>01:52 · 1080P</small></span>
+              </button>
+            </div>
+            <div class="start-layer__footer">
+              <span>SOURCE / error408.sb3</span>
+              <span>RUNTIME / HTML5</span>
+              <span>ENCODE / H.264 + AAC</span>
+            </div>
+          </div>
+
+          <div class="end-layer" id="endLayer" hidden>
+            <div class="end-layer__code">PROCESS TERMINATED</div>
+            <div class="end-layer__title">故障已归档</div>
+            <p>你可以重新启动进程，或者从第一章再看一遍。</p>
+            <div class="end-layer__actions">
+              <button class="solid-button" id="replayButton" type="button">
+                <svg class="icon"><use href="#icon-rotate"/></svg>
+                重新播放
+              </button>
+              <button class="ghost-button" id="rewindButton" type="button">
+                <svg class="icon"><use href="#icon-arrow-right"/></svg>
+                回到开场
+              </button>
+            </div>
+          </div>
+
+          <div class="error-layer" id="errorLayer" hidden>
+            <svg class="icon error-layer__icon"><use href="#icon-alert"/></svg>
+            <div>
+              <strong>视频没能载入</strong>
+              <span id="errorText">请检查网络后重试。</span>
+            </div>
+            <button class="ghost-button" id="retryButton" type="button">重试</button>
+          </div>
+
+          <div class="controls" id="controls" aria-label="播放控制" aria-hidden="true" inert>
+            <div class="timeline-wrap">
+              <div class="timeline-rail" aria-hidden="true">
+                <span class="timeline-buffer" id="bufferBar"></span>
+                <span class="timeline-played" id="playedBar"></span>
+                <div class="timeline-markers" id="timelineMarkers"></div>
+              </div>
+              <input class="timeline" id="timeline" type="range" min="0" max="112.431" step="0.01" value="0" aria-label="播放进度">
+              <div class="timeline-tip" id="timelineTip" aria-hidden="true">00:00</div>
+            </div>
+
+            <div class="controls__row">
+              <div class="controls__group">
+                <button class="control-btn control-btn--primary" id="playButton" type="button" aria-label="播放" title="播放 (K)">
+                  <svg class="icon icon--play"><use href="#icon-play"/></svg>
+                  <svg class="icon icon--pause"><use href="#icon-pause"/></svg>
+                </button>
+                <div class="volume-group">
+                  <button class="control-btn" id="muteButton" type="button" aria-label="静音" title="静音 (M)">
+                    <svg class="icon" id="volumeIcon"><use href="#icon-volume-2"/></svg>
+                  </button>
+                  <input class="volume-slider" id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="音量">
+                </div>
+                <div class="timecode" aria-live="off">
+                  <span id="currentTime">00:00</span>
+                  <span class="timecode__slash">/</span>
+                  <span id="duration">01:52</span>
+                </div>
+              </div>
+
+              <div class="controls__group controls__group--right">
+                <div class="menu-anchor">
+                  <button class="text-control" id="speedButton" type="button" aria-haspopup="menu" aria-expanded="false" title="播放速度">
+                    <span id="speedLabel">1.0×</span>
+                  </button>
+                  <div class="popup-menu popup-menu--compact" id="speedMenu" role="menu" hidden>
+                    <button type="button" role="menuitemradio" aria-checked="false" data-rate="0.75"><span>0.75×</span><svg class="icon"><use href="#icon-check"/></svg></button>
+                    <button type="button" role="menuitemradio" aria-checked="true" data-rate="1"><span>1.0×</span><svg class="icon"><use href="#icon-check"/></svg></button>
+                    <button type="button" role="menuitemradio" aria-checked="false" data-rate="1.25"><span>1.25×</span><svg class="icon"><use href="#icon-check"/></svg></button>
+                    <button type="button" role="menuitemradio" aria-checked="false" data-rate="1.5"><span>1.5×</span><svg class="icon"><use href="#icon-check"/></svg></button>
+                    <button type="button" role="menuitemradio" aria-checked="false" data-rate="2"><span>2.0×</span><svg class="icon"><use href="#icon-check"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="menu-anchor">
+                  <button class="text-control text-control--quality" id="qualityButton" type="button" aria-haspopup="menu" aria-expanded="false" title="画质">
+                    <svg class="icon"><use href="#icon-sliders"/></svg>
+                    <span id="qualityLabel">1080P</span>
+                  </button>
+                  <div class="popup-menu" id="qualityMenu" role="menu" hidden>
+                    <div class="popup-menu__head">画质 <span>自适应</span></div>
+                    <button type="button" role="menuitemradio" aria-checked="true" data-quality="auto"><span><b>自动</b><small id="autoQualityHint">按屏幕与网络选择</small></span><svg class="icon"><use href="#icon-check"/></svg></button>
+                    <button type="button" role="menuitemradio" aria-checked="false" data-quality="1080"><span><b>1080P</b><small>1920 × 1080</small></span><svg class="icon"><use href="#icon-check"/></svg></button>
+                    <button type="button" role="menuitemradio" aria-checked="false" data-quality="720"><span><b>720P</b><small>1280 × 720 · 省流</small></span><svg class="icon"><use href="#icon-check"/></svg></button>
+                  </div>
+                </div>
+
+                <button class="control-btn control-btn--optional" id="pipButton" type="button" aria-label="画中画" title="画中画">
+                  <svg class="icon"><use href="#icon-pip"/></svg>
+                </button>
+                <button class="control-btn" id="fullscreenButton" type="button" aria-label="进入全屏" title="全屏 (F)">
+                  <svg class="icon icon--maximize"><use href="#icon-maximize"/></svg>
+                  <svg class="icon icon--minimize"><use href="#icon-minimize"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="now-playing" aria-live="polite">
+          <div class="now-playing__index">
+            <span id="chapterNumber">01</span>
+            <small>/ 09</small>
+          </div>
+          <div class="now-playing__copy">
+            <div class="eyebrow"><span class="eyebrow__line"></span>当前段落</div>
+            <h2 id="chapterTitle">开机欢迎</h2>
+            <p id="chapterDescription">从蓝色桌面到第一声未知错误。</p>
+          </div>
+          <div class="now-playing__specs" aria-label="源文件规格">
+            <div><span>时长</span><b>112.43 秒</b></div>
+            <div><span>画面</span><b>16 : 9 / 1080P</b></div>
+            <div><span>编码</span><b>H.264 + AAC</b></div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="chapter-panel" aria-label="故障目录">
+        <div class="chapter-panel__head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__line"></span>STORY INDEX</div>
+            <h2>故障目录</h2>
+          </div>
+          <span class="chapter-count">09 段</span>
+        </div>
+        <div class="chapter-progress">
+          <div class="chapter-progress__labels">
+            <span id="chapterProgressLabel">01 / 09</span>
+            <span id="chapterRange">00:00 — 00:07</span>
+          </div>
+          <div class="chapter-progress__track"><span id="chapterProgressBar"></span></div>
+        </div>
+        <ol class="chapter-list" id="chapterList"></ol>
+        <div class="chapter-panel__foot">
+          <span class="foot-signal"><i></i><i></i><i></i></span>
+          <span>原始项目由 TurboWarp 导出</span>
+          <span class="foot-code">NO. 0408</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="noscript">这个播放器需要启用 JavaScript 才能播放 ERROR 408。</div>
+  </noscript>
+</body>
+</html>
